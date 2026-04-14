@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Harian Hakim 🚀</title>
+    
+    <!-- Google Fonts: Poppins for a clean, modern, and aesthetic look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for cool icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        soft: {
+                            blue: '#E0F2FE',    // Sky 100
+                            teal: '#CCFBF1',    // Teal 100
+                            indigo: '#E0E7FF',  // Indigo 100
+                            orange: '#FFEDD5',  // Orange 100
+                            slate: '#F1F5F9'    // Slate 100
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* Slate 400 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* Slate 500 */
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .task-enter {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            accent-color: #4f46e5; /* Indigo 600 */
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Glassmorphism focus */
+        .input-aesthetic:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Soft indigo glow */
+            border-color: #818cf8;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-teal-50 min-h-screen text-slate-800 flex justify-center items-start p-4 sm:p-8">
+
+    <!-- Main Container (Glassmorphism effect) -->
+    <div class="w-full max-w-md bg-white/70 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-white p-6 sm:p-8 mt-4 mb-10">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-800 mb-2 tracking-tight">Halo, Hakim! ✌️</h1>
+            <p id="current-date" class="text-sm font-medium text-slate-500"></p>
+            <div class="inline-block mt-2 px-4 py-1 bg-indigo-50 rounded-full border border-indigo-100">
+                <p id="current-time" class="text-xl font-bold text-indigo-500 tracking-wider"></p>
+            </div>
+        </div>
+
+        <!-- Form Tambah Jadwal -->
+        <form id="task-form" class="bg-white/90 p-5 rounded-2xl shadow-sm border border-slate-100 mb-8">
+            <h2 class="text-lg font-semibold mb-4 text-slate-700 flex items-center">
+                <i class="fa-solid fa-bolt text-indigo-500 mr-2"></i> Rencana Baru
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- Input Nama Kegiatan -->
+                <div>
+                    <input type="text" id="task-name" placeholder="Fokus ke apa hari ini? (Misal: Ngoding)" required
+                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-aesthetic transition-all text-sm placeholder-slate-400 font-medium">
+                </div>
+
+                <div class="flex gap-3">
+                    <!-- Input Waktu -->
+                    <div class="w-1/3">
+                        <input type="time" id="task-time" required
+                            class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 input-aesthetic transition-all text-sm text-slate-600 font-medium">
+                    </div>
+
+                    <!-- Input Kategori -->
+                    <div class="w-2/3">
+                        <select id="task-category" required
+                            class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 input-aesthetic transition-all text-sm text-slate-600 font-medium appearance-none cursor-pointer">
+                            <option value="" disabled selected>Pilih Kategori...</option>
+                            <option value="Rutinitas">☕ Rutinitas</option>
+                            <option value="Pekerjaan">💻 Pekerjaan</option>
+                            <option value="Belajar">📚 Belajar</option>
+                            <option value="Olahraga">🏋️‍♂️ Olahraga</option>
+                            <option value="Hobi">🎮 Hobi</option>
+                            <option value="Santai">🎧 Santai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tombol Submit -->
+                <button type="submit" 
+                    class="w-full py-3 mt-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-semibold rounded-xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1 active:translate-y-0">
+                    Tambahkan ke Jadwal 🚀
+                </button>
+            </div>
+        </form>
+
+        <!-- Daftar Jadwal -->
+        <div>
+            <div class="flex justify-between items-center mb-4 px-1">
+                <h2 class="text-lg font-bold text-slate-800">Timeline Hari Ini</h2>
+                <span id="task-count" class="text-xs font-semibold bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md">0 Task</span>
+            </div>
+
+            <!-- List Kosong (Placeholder) -->
+            <div id="empty-state" class="text-center py-12 hidden">
+                <div class="text-5xl mb-4 text-slate-300">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <p class="text-sm text-slate-500 font-medium">Jadwal masih kosong, sob.<br>Waktunya merencanakan aksi hari ini!</p>
+            </div>
+
+            <!-- List Container -->
+            <ul id="task-list" class="space-y-3">
+                <!-- Task items will be injected here by JS -->
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data structure for tasks (Using different key for Hakim)
+        let tasks = JSON.parse(localStorage.getItem('hakim_tasks')) || [];
+
+        // DOM Elements
+        const taskForm = document.getElementById('task-form');
+        const taskNameInput = document.getElementById('task-name');
+        const taskTimeInput = document.getElementById('task-time');
+        const taskCategoryInput = document.getElementById('task-category');
+        const taskList = document.getElementById('task-list');
+        const emptyState = document.getElementById('empty-state');
+        const taskCount = document.getElementById('task-count');
+
+        // Setup Date & Time
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format Date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = now.toLocaleDateString('id-ID', options);
+            
+            // Format Time
+            document.getElementById('current-time').innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // Colors for categories
+        const categoryColors = {
+            'Rutinitas': 'bg-soft-slate text-slate-600',
+            'Pekerjaan': 'bg-soft-indigo text-indigo-700',
+            'Belajar': 'bg-soft-blue text-blue-700',
+            'Olahraga': 'bg-red-50 text-red-600',
+            'Hobi': 'bg-soft-teal text-teal-700',
+            'Santai': 'bg-soft-orange text-orange-700'
+        };
+
+        // Render Tasks
+        function renderTasks() {
+            taskList.innerHTML = '';
+            
+            // Sort tasks by time
+            tasks.sort((a, b) => a.time.localeCompare(b.time));
+
+            if (tasks.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            taskCount.innerText = `${tasks.length} Task${tasks.length !== 1 ? 's' : ''}`;
+
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                const catColor = categoryColors[task.category] || 'bg-slate-100 text-slate-600';
+                
+                // Add entering animation class
+                li.className = `task-enter flex items-center justify-between p-4 bg-white/95 rounded-xl shadow-sm border border-slate-100 transition-all hover:shadow-md hover:border-indigo-100 group ${task.completed ? 'opacity-50 bg-slate-50' : ''}`;
+                
+                li.innerHTML = `
+                    <div class="flex items-center gap-4 flex-1">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                        <div class="flex flex-col">
+                            <span class="text-xs font-bold text-slate-400 mb-0.5 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock"></i> ${task.time}
+                            </span>
+                            <span class="font-semibold text-slate-700 ${task.completed ? 'line-through text-slate-400' : ''}">
+                                ${task.name}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] uppercase font-bold px-2.5 py-1 rounded-md tracking-wider ${catColor} hidden sm:block whitespace-nowrap">
+                            ${task.category.replace(/[^\w\s]/gi, '').trim()}
+                        </span>
+                        <button onclick="deleteTask(${task.id})" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 text-slate-400 hover:bg-red-100 hover:text-red-500 transition-colors">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+                taskList.appendChild(li);
+            });
+        }
+
+        // Add New Task
+        taskForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newTask = {
+                id: Date.now(),
+                name: taskNameInput.value,
+                time: taskTimeInput.value,
+                category: taskCategoryInput.value,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveTasks();
+            renderTasks();
+
+            // Reset form
+            taskNameInput.value = '';
+            taskTimeInput.value = '';
+            taskCategoryInput.value = '';
+        });
+
+        // Toggle Task Completion
+        window.toggleTask = function(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveTasks();
+                renderTasks();
+            }
+        };
+
+        // Delete Task
+        window.deleteTask = function(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveTasks();
+            renderTasks();
+        };
+
+        // Save to LocalStorage
+        function saveTasks() {
+            localStorage.setItem('hakim_tasks', JSON.stringify(tasks));
+        }
+
+        // Initial Render
+        renderTasks();
+
+    </script>
+</body>
+</html>
